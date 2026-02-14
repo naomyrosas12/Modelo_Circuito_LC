@@ -1,0 +1,109 @@
+PROYECTO: Simulador Interactivo de un Circuito LC (sin resistencia)
+Materia: Ecuaciones Diferenciales
+
+Este proyecto muestra la simulación de un circuito LC ideal (sin resistencia),
+modelado con la ecuación diferencial:
+q'' + 4q = 0
+
+Se incluyen tres archivos:
+1) index.html
+2) estiloss.css
+3) eventoo.js
+
+---------------------------------------------------------------
+1) ARCHIVO: index.html
+---------------------------------------------------------------
+Este archivo es la estructura principal de la página. Contiene:
+
+✓ Encabezado con título, materia, profesor e integrantes.
+✓ Controles tipo slider para modificar:
+   - Q0 (carga inicial)
+   - I0 (corriente inicial)
+
+Los valores de L = 1H y C = 0.25F están fijos porque así lo pide el modelo.
+
+✓ Una sección donde se muestra:
+   - La ecuación del sistema
+   - La solución analítica: q(t) = Q0·cos(2t) + (I0/2)·sin(2t)
+
+✓ Dos gráficas generadas con Plotly:
+   1. Gráfica 2D de q(t)
+   2. Gráfica 3D de (t, q(t), dq/dt)
+
+El HTML carga el archivo CSS "estiloss.css" y el JavaScript "eventoo.js".
+
+Es básicamente el esqueleto de toda la aplicación.
+
+---------------------------------------------------------------
+2) ARCHIVO: estiloss.css
+---------------------------------------------------------------
+Este archivo se encarga del diseño visual del simulador.
+
+Incluye:
+
+✓ Colores oscuros tipo “modo noche” para estética moderna.
+✓ Estilo para el encabezado y tarjeta principal.
+✓ Estilo para los sliders (inputs de rango).
+✓ Sombras, bordes redondeados y distribución de elementos.
+✓ Diseño responsivo para que las gráficas 2D/3D se acomoden en pantallas pequeñas.
+
+El objetivo del CSS es que la interfaz sea clara, bonita y fácil de usar.
+
+---------------------------------------------------------------
+3) ARCHIVO: eventoo.js
+---------------------------------------------------------------
+Este es el archivo más importante, ya que realiza todos los cálculos y genera las gráficas.
+
+CONTENIDO PRINCIPAL:
+
+1. Lectura de Q0 e I0
+   - Se obtienen los valores desde los sliders.
+   - Se actualiza la fórmula visible en pantalla.
+
+2. Cálculo de q(t)
+   Se usa la solución exacta del modelo:
+   q(t) = Q0*cos(2t) + (I0/2)*sin(2t)
+   Se genera un arreglo de 500 puntos para graficar.
+
+3. Gráfica 2D
+   - Se grafica q(t) usando Plotly.
+   - Color, fondo y detalles visuales personalizados.
+
+4. Cálculo de dq/dt
+   - Se aproxima derivada numérica usando diferencias:
+     dq[i] = (q[i] - q[i-1]) / 0.02
+
+5. Gráfica 3D
+   - Se crea un gráfico en 3D con ejes:
+     t — q(t) — dq/dt
+   - La gráfica rota automáticamente cada 50 ms
+     para un efecto visual más moderno.
+
+6. Evento de actualización
+   - Cuando el usuario mueve un slider, se recalcula todo.
+
+En resumen:
+eventoo.js conecta las matemáticas con la visualización dinámica,
+haciendo que el simulador sea interactivo y en tiempo real.
+
+---------------------------------------------------------------
+CONCLUSIÓN GENERAL DEL PROYECTO
+---------------------------------------------------------------
+Este simulador permite ver cómo se comporta un circuito LC ideal según la
+ecuación diferencial de segundo orden.
+
+El usuario puede modificar la carga inicial y la corriente inicial,
+y observar:
+
+✓ La forma de la oscilación en 2D
+✓ Su derivada dq/dt
+✓ El movimiento completo en un espacio tridimensional
+
+El proyecto demuestra:
+- Modelado matemático
+- Solución analítica
+- Implementación gráfica
+- Interactividad con JavaScript y Plotly
+- Diseño web completo (HTML + CSS + JS)
+
+FIN DEL DOCUMENTO
