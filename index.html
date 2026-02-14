@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Modelo 8: Circuito LC sin Resistencia</title>
+    <link rel="stylesheet" href="estiloss.css">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Modelo 8: Circuito LC sin Resistencia</h1>
+        <p><strong>Materia:</strong> Ecuaciones Diferenciales</p>
+        <p><strong>Profesor:</strong> García Lara Javier</p>
+        <p><strong>Integrantes:</strong> Rosas Toriz Erandy Naomy, Sánchez Valero Crhystian Samuel, Sánchez Fragoso Dulce María</p>
+    </header>
+
+    <section class="card">
+
+        <h2>Simulador Interactivo del Circuito LC</h2>
+
+        <div class="sliders">
+            <label>L (Inductancia): 1 H (fijo)</label>
+
+            <label>C (Capacitancia): 0.25 F (fijo)</label>
+
+            <label>Q₀ (Carga inicial): <span id="Q0val">1</span></label>
+            <input type="range" id="Q0" min="0" max="5" step="0.1" value="1">
+
+            <label>I₀ (Corriente inicial): <span id="I0val">0</span></label>
+            <input type="range" id="I0" min="-5" max="5" step="0.1" value="0">
+        </div>
+
+        <div class="equation-box">
+            <h3>Ecuación del Modelo</h3>
+            <p>q″ + 4q = 0</p>
+
+            <h3>Solución:</h3>
+            <p id="sol">q(t) = Q₀·cos(2t) + (I₀/2)·sin(2t)</p>
+        </div>
+
+        <div class="graphs">
+            <div id="graph2D"></div>
+            <div id="graph3D"></div>
+        </div>
+
+    </section>
+
+    <script src="eventoo.js"></script>
+</body>
+</html>
